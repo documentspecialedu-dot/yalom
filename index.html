@@ -2100,11 +2100,11 @@
       } catch (e) {}
     }
 
-    function getRankInfo(correctCount, score) {
-      if (correctCount >= 45 || score >= 5500) return `Güçlü Anlamda Bilge`;
-      if (correctCount >= 35 || score >= 3800) return `Safsata Avcısı`;
-      if (correctCount >= 22 || score >= 2200) return `Sokratik Sorgulayıcı`;
-      if (correctCount >= 10 || score >= 900) return `Analitik Gözlemci`;
+        function getRankInfo(correctCount, score) {
+      if (correctCount >= 45 || score >= 5500) return `Tebrikler Filozof`;
+      if (correctCount >= 35 || score >= 3800) return `Yalom'la Yarıştasın`;
+      if (correctCount >= 22 || score >= 2200) return `Ennis'te Böyle Çözerdi`;
+      if (correctCount >= 10 || score >= 900) return `Özge Hoca`;
       return `Meraklı Okur`;
     }
 
@@ -2156,17 +2156,12 @@
       if (shufCard) shufCard.classList.toggle(`selected`, mode === `shuffled`);
     }
 
-    function handleWelcomeSubmit(event) {
+        function handleWelcomeSubmit(event) {
       event.preventDefault();
       const input = document.getElementById(`username-input`);
       const errEl = document.getElementById(`username-error`);
-      if (!input) return;
-      const name = input.value.trim();
-      if (name.length < 2) {
-        if (errEl) errEl.textContent = `Lütfen en az 2 karakterden oluşan bir kullanıcı adı girin.`;
-        input.focus();
-        return;
-      }
+      const rawName = input ? input.value.trim() : ``;
+      const name = rawName.length >= 2 ? rawName : `İsimsiz Filozof`;
       if (errEl) errEl.textContent = ``;
 
       appState = createDefaultState();
